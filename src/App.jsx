@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 import "./App.css";
-
 import { v4 as uuidv4 } from "uuid";
-
 import Navbar from "./components/Navbar";
+import { FaRegEdit } from "react-icons/fa";
+import { MdDelete } from "react-icons/md";
 
 function App() {
   const [todo, setTodo] = useState("");
@@ -14,17 +14,22 @@ function App() {
 
   const saveToLs = (updateTodotodo) => {
     localStorage.setItem("Todos-from-react", JSON.stringify(updateTodotodo));
+    loadTodosFromLS();
   };
 
   useEffect(() => {
-    const savedTodos = localStorage.getItem("Todos-from-react");
-    if (savedTodos) {
-      setTodos(JSON.parse(savedTodos));
-    }
+    loadTodosFromLS();
   }, []);
 
   const handleChange = (e) => {
     setTodo(e.target.value);
+  };
+
+  const loadTodosFromLS = () => {
+    const savedTodos = localStorage.getItem("Todos-from-react");
+    if (savedTodos) {
+      setTodos(JSON.parse(savedTodos));
+    }
   };
 
   const handleClick = () => {
@@ -32,13 +37,14 @@ function App() {
       let updateTodo = [...todos];
       updateTodo[editIndex].todo = todo;
       setTodos(updateTodo);
+      saveToLs(updateTodo);
       setEditIndex(null);
     } else {
       if (todo) {
-        setTodos([...todos, { id: uuidv4(), todo, isCompleted: false }]);
+        const newTodos = [...todos, { id: uuidv4(), todo, isCompleted: false }];
+        saveToLs(newTodos);
       }
     }
-    saveToLs(todos);
     setTodo("");
   };
 
@@ -85,12 +91,15 @@ function App() {
   return (
     <>
       <Navbar />
-      <div className="container mx-auto bg-violet-100 my-5 rounded-xl p-5 min-h-[80vh]">
-        <div className="addTodo">
+      <div className="md:container md:mx-auto bg-violet-100 my-5 rounded-xl p-5 min-h-[80vh]">
+        <h1 className="text-center text-black text-xl font-bold font-serif">
+          iTask - Manage your Tasks's in one place.
+        </h1>
+        <div className="addTodo ">
           <h1 className="text-black text-xl font-bold">Add Task</h1>
           <div className="addContainer flex items-center justify-center gap-8 my-2">
             <input
-              className="bg-white h-10 md:w-1/2 p-2 rounded-md text-md font-bold"
+              className="bg-white h-10 md:w-1/2 p-2 rounded-md md:text-md md:font-bold"
               type="text"
               placeholder="What's your Task?"
               onChange={handleChange}
@@ -150,18 +159,18 @@ function App() {
                   </div>
                 </div>
 
-                <div className="action-buttons flex gap-2 md:gap-4 md:mx-8">
+                <div className="action-buttons flex gap-2 md:gap-4 md:mx-4">
                   <button
-                    className="bg-yellow-300 px-2 md:px-5 md:py-1 rounded-md font-bold"
+                    className="bg-[#005898] px-2 py-1 md:px-5 md:py-2 rounded-md font-bold text-white hover:cursor-pointer"
                     name={item.id}
                     onClick={handleEdit}>
-                    Edit
+                    <FaRegEdit name={item.id} onClick={handleEdit} />
                   </button>
                   <button
-                    className="bg-red-600 px-2 md:px-5 md:py-1 rounded-md font-bold"
+                    className="bg-[#f74611] px-2 py-1 md:px-5 md:py-2 rounded-md font-bold text-white hover:cursor-pointer"
                     name={item.id}
                     onClick={handleDelete}>
-                    Delete
+                    <MdDelete onClick={handleDelete} />
                   </button>
                 </div>
               </div>
