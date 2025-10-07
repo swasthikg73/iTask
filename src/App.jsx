@@ -96,8 +96,7 @@ function App() {
           iTask - Manage your Tasks's in one place.
         </h1>
         <div className="addTodo ">
-          <h1 className="text-black text-xl font-bold">Add Task</h1>
-          <div className="addContainer flex items-center justify-center gap-8 my-2">
+          <div className="addContainer flex items-center justify-center gap-8 my-4">
             <input
               className="bg-white h-10 md:w-1/2 p-2 rounded-md md:text-md md:font-bold"
               type="text"
